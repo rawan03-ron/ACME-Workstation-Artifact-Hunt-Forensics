@@ -46,8 +46,12 @@ By cross-correlating `$MFT` (`$STANDARD_INFORMATION` vs. `$FILE_NAME`), Windows 
 * **Phishing Header (`FLAG{EML_HDR_92A}`):** Extracted from `Message:Raw-Header:X-Tracking` inside `Invoice_forward.eml`.
 * **Staged PowerShell Payload (`FLAG{PS_SCRIPT_ANCHOR_7F}`):** Found in `hr.ps1`, configured to log execution activity to `C:\Temp\hr.log`.
 
-![Phishing Email Header Evidence](images/01-phishing-email-header-flag.png)
-![Staged PowerShell Script Evidence](images/02-powershell-staging-script.png)
+<p align="center">
+  <img src="images/01-phishing-email-header-flag.png" alt="Phishing Email Header Evidence" width="850" />
+</p>
+<p align="center">
+  <img src="images/02-powershell-staging-script.png" alt="Staged PowerShell Script Evidence" width="850" />
+</p>
 
 ### 3.2 Persistence & Defense Evasion (`NTFS ADS`)
 * **Scheduled Task Persistence (`FLAG{TASK_XML_F2A}`):** Inspected `HRUpdate.xml` and `C:\Windows\System32\Tasks\HRUpdate`, alongside `UserAssist` counts (`WINWORD.EXE` and `powershell.exe`) and `\Start Menu\Programs\Startup\HRSync.lnk`.
@@ -57,15 +61,23 @@ By cross-correlating `$MFT` (`$STANDARD_INFORMATION` vs. `$FILE_NAME`), Windows 
     ```
 * **NTFS Alternate Data Stream (`FLAG{ADS_TAG_55E}`):** Uncovered hidden stream `:note.txt` attached to `updater.exe` inside `AppData\Local\Temp`.
 
-![Scheduled Task XML Persistence](images/03-scheduled-task-persistence.png)
-![NTFS Alternate Data Stream Evasion](images/04-ntfs-ads-evasion.png)
+<p align="center">
+  <img src="images/03-scheduled-task-persistence.png" alt="Scheduled Task XML Persistence" width="850" />
+</p>
+<p align="center">
+  <img src="images/04-ntfs-ads-evasion.png" alt="NTFS Alternate Data Stream Evasion" width="850" />
+</p>
 
 ### 3.3 Compromised Developer Credentials
 * **OpenSSH Private Key (`FLAG{SSH_KEYPLACEHOLDER_19}`):** Located inside `C:\Users\test\.ssh\id_rsa`.
 * **Plaintext Git Credentials (`FLAG{GIT_TOKEN_4B3}`):** Exposed inside `.git-credentials` (`https://sam.k:FLAG{GIT_TOKEN_4B3}@git.example.local/acme/repo.git`).
 
-![Compromised SSH Private Key](images/05-ssh-private-key-theft.png)
-![Plaintext Git Credentials Token](images/06-git-credentials-token.png)
+<p align="center">
+  <img src="images/05-ssh-private-key-theft.png" alt="Compromised SSH Private Key" width="850" />
+</p>
+<p align="center">
+  <img src="images/06-git-credentials-token.png" alt="Plaintext Git Credentials Token" width="850" />
+</p>
 
 ---
 
